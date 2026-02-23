@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: sans-serif;
+  background: #111;
+  color: #fff;
+}
+.box {
+  background: #222;
+  padding: 20px 30px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="text">Loading...</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const text = params.get("text") || "No text";
+
+const el = document.getElementById("text");
+el.textContent = text;
+
+el.onclick = () => {
+  navigator.clipboard.writeText(text);
+  el.textContent = "Copied!";
+};
+</script>
+
+</body>
+</html>
